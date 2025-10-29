@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anshika Chaurasia | Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gradient-dark: linear-gradient(to bottom right, black, #1f2937, #1f2937);
+    --accent-1: #60a5fa;
+    --accent-2: #8b5cf6;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  canvas#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  header {
+    text-align: center;
+    padding: 100px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    background: white;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  header p {
+    font-size: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+    padding: 100px 50px 200px;
+    justify-items: center;
+  }
+
+  .gallery-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    position: relative;
+    height: 485px;
+    width: 250px;
+  }
+
+  .gallery-item:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 25px rgba(231, 230, 234, 0.3);
+    transform: translateY(-5px);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    display: block;
+    padding-top: 10px;
+    margin: 0 auto;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+
+  .gallery-item .links {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  .gallery-item .links a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .gallery-item .links a:hover {
+    color: rgb(191, 188, 188);
+  }
+
+  .gallery .gallery-item h4 {
+    color: white;
+    padding-top: 5px;
+    margin: 0.5px;
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  footer .socials a {
+    color: var(--accent-1);
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  footer .socials a:hover {
+    color: var(--accent-2);
+  }
+
+  /* -------- Responsive Design -------- */
+
+  /* Tablets */
+  @media (max-width: 992px) {
+    header {
+      padding: 80px 20px 50px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      padding: 0 10px;
+    }
+
+    .gallery {
+      padding: 80px 40px 150px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .gallery-item {
+      height: 430px;
+      width: 220px;
+    }
+
+    .gallery-item img {
+      height: 340px;
+    }
+
+    footer p {
+      font-size: 1.2rem;
+    }
+  }
+
+  /* Mobile Devices */
+  @media (max-width: 600px) {
+    header {
+      padding: 60px 15px 40px;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 1rem;
+      padding: 0 10px;
+    }
+
+    .gallery {
+      padding: 50px 20px 100px;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .gallery-item {
+      width: 70%;
+      height: 410px;
+    }
+
+    .gallery-item img {
+      height: auto;
+      max-height: 300px;
+    }
+
+    .gallery-item .links {
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .gallery-item .links a {
+      display: inline-block;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 40px 10px;
+    }
+
+    footer p {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+  <canvas id="particles"></canvas>
+
+  <header>
+    <h1>Hi, I’m Anshika Chaurasia </h1>
+    <p>I’m an App Developer and Freelancer passionate about creating seamless, user-friendly mobile experiences. I specialize in building modern, efficient, and visually appealing applications that bring ideas to life. Whether it’s a startup project or a custom app solution, I love turning concepts into real, working products that make an impact.</p>
+  </header>
+
+  <section class="gallery">
+    <div class="gallery-item">
+      <h4>PlantID</h4>
+      <img src="public/IMG_20251024_150422.jpg" alt="Project 8" />
+      <div class="links">
+        <a href="https://drive.google.com/drive/folders/1wfQVwnI3k5jKQKceINDaJS17DB-9rUZN" target="_blank">Preview </a>
+        <a href="https://drive.google.com/file/d/1ckhvojQLxWGe8ABEq_6ThHCOF8xkBVF_/view?usp=drivesdk" target="_blank">Download</a>
+      </div>
+    </div>
+
+
+     <div class="gallery-item">
+       <h4>Trixigo</h4>
+      <img src="Public/WhatsApp Image 2025-10-27 at 1.04.29 PM.jpeg" alt="Project 9" />
+      <div class="links">
+        <a href="https://drive.google.com/drive/folders/1JdrmCVYL8i7EFToPPKr2eWCAuQkMEDlk" target="_blank">Preview</a>
+        <a href="https://drive.google.com/file/d/1QLJhZP1-EKz7VIcd2GpFnVJ6cp94Zndw/view?usp=sharing" target="_blank">Download</a>
+      </div>
+    </div>
+
+    
+    <div class="gallery-item">
+       <h4>Sahaay</h4>
+      <img src="Public/WhatsApp Image 2025-10-27 at 10.16.06 AM.jpeg" alt="Project 9" />
+      <div class="links">
+        <a href="https://drive.google.com/drive/folders/1aadpcElsdD0id8jbbkZ39xyYQoZoz_pT" target="_blank">Preview</a>
+        <a href="https://drive.google.com/file/d/1kDmoywPk_wyP5Vc_8Q9VB8GF7vKx7gXy/view?usp=sharing" target="_blank">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Anshika Chaurasia | Crafted with 🎨 Creativity & ✨ Passion</p>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    const particles = [];
+    for (let i = 0; i < 70; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2,
+        dx: (Math.random() - 0.5) * 0.7,
+        dy: (Math.random() - 0.5) * 0.7,
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      connectParticles();
+      moveParticles();
+      requestAnimationFrame(drawParticles);
+    }
+
+    function connectParticles() {
+      for (let a = 0; a < particles.length; a++) {
+        for (let b = a; b < particles.length; b++) {
+          const dx = particles[a].x - particles[b].x;
+          const dy = particles[a].y - particles[b].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.strokeStyle = "rgba(255,255,255,0.1)";
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function moveParticles() {
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    });
+
+    drawParticles();
+  </script>
+</body>
+</html>
